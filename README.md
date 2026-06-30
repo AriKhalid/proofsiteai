@@ -4,6 +4,8 @@ A mobile-first PWA for trades & construction: capture **before/after** photos, b
 
 > Built in ~3 hours at a hackathon at the **University of Siegen**. No framework — vanilla JS, modular.
 
+**🔗 Live demo:** [www.mundis.online](https://www.mundis.online) — a personal test domain I use for experimenting. Best viewed on a phone: the app is **mobile-first** and designed for on-site use.
+
 ---
 
 ## Why
