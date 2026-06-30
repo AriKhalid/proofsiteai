@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProofSiteAI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/auftraege.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/explorer.css">
+  <link rel="stylesheet" href="css/roadmap.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar (mobil: Topbar, Desktop: links) -->
+    <aside class="sidebar">
+      <div class="sidebar__brand">ProofSiteAI</div>
+      <nav class="sidebar__nav">
+        <button class="nav-item" data-view="ordner" data-i18n="nav.ordner">Ordner</button>
+        <button class="nav-item is-active" data-view="projekte" data-i18n="nav.projekte">Projekte</button>
+        <button class="nav-item" data-view="roadmap" data-i18n="nav.roadmap">Ausblick</button>
+      </nav>
+      <div class="lang">
+        <button class="lang-btn is-active" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="main">
+
+      <!-- Ordner: Datei-Explorer -->
+      <section class="view" data-view="ordner">
+        <div class="explorer__bar">
+          <button class="explorer__back" type="button" hidden>&larr;</button>
+          <h1 class="explorer__title">Ordner</h1>
+        </div>
+        <input class="explorer__search" type="search" placeholder="Suchen&hellip;" data-i18n-ph="search.ph">
+        <div class="explorer__grid"></div>
+      </section>
+
+      <!-- Projekte: Auftr&auml;ge pro Tag -->
+      <section class="view is-active" data-view="projekte">
+        <h1 data-i18n="projekte.title">Projekte</h1>
+        <p class="day-title" data-i18n="projekte.day">Heute &middot; Mo, 26.06.2026</p>
+
+        <div class="auftrag">
+          <div class="auftrag__time">
+            <span class="uhr">08:00</span>
+            <span class="tag">Mo 26.06</span>
+          </div>
+          <div class="card">
+            <p class="card__name">Projekt X</p>
+            <p class="card__addr">Hauptstra&szlig;e 12, 50667 K&ouml;ln</p>
+            <p class="card__kunde"><span data-i18n="card.kunde">Kunde:</span> M&uuml;ller GmbH</p>
+          </div>
+        </div>
+
+        <div class="auftrag">
+          <div class="auftrag__time">
+            <span class="uhr">11:30</span>
+            <span class="tag">Mo 26.06</span>
+          </div>
+          <div class="card">
+            <p class="card__name">Projekt Y</p>
+            <p class="card__addr">Bahnhofstra&szlig;e 5, 40213 D&uuml;sseldorf</p>
+            <p class="card__kunde"><span data-i18n="card.kunde">Kunde:</span> Schmidt AG</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Ausblick: was noch m&ouml;glich ist + Tech-Stack -->
+      <section class="view" data-view="roadmap">
+        <h1 data-i18n="roadmap.title">Was noch m&ouml;glich ist</h1>
+        <p class="muted" data-i18n="roadmap.sub">Geplante Erweiterungen</p>
+
+        <div class="roadmap">
+          <div class="feature">
+            <div class="feature__icon">🔐</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.otp.t">OTP-System</h3>
+              <p class="feature__desc" data-i18n="feat.otp.d">Einmal-Code per SMS/E-Mail zur sicheren Verifizierung der Bauarbeiter.</p>
+            </div>
+            <span class="feature__badge" data-i18n="badge.planned">geplant</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">👤</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.login.t">Login-System</h3>
+              <p class="feature__desc" data-i18n="feat.login.d">Benutzerkonten mit Rollen (Bauleiter / Arbeiter), pers&ouml;nliche Auftragslisten.</p>
+            </div>
+            <span class="feature__badge" data-i18n="badge.planned">geplant</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">🔗</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.sp.t">SharePoint-API</h3>
+              <p class="feature__desc" data-i18n="feat.sp.d">Doku automatisch ins Firmen-SharePoint / Microsoft 365 synchronisieren.</p>
+            </div>
+            <span class="feature__badge" data-i18n="badge.planned">geplant</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">☁️</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.s3.t">Cloud-Speicher (AWS S3)</h3>
+              <p class="feature__desc" data-i18n="feat.s3.d">Fotos in AWS S3 statt lokal &mdash; Cloud-Server haben begrenzten Speicher (GB). S3 skaliert praktisch unbegrenzt und ist g&uuml;nstiger pro GB.</p>
+            </div>
+            <span class="feature__badge feature__badge--reco" data-i18n="badge.reco">empfohlen</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">📕</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.pdf.t">Evidence-PDF</h3>
+              <p class="feature__desc" data-i18n="feat.pdf.d">Beweissicheres PDF pro Projekt mit Fotos, Zeitstempel und Unterschrift.</p>
+            </div>
+            <span class="feature__badge feature__badge--wip" data-i18n="badge.wip">in Arbeit</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">🎙️</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.whisper.t">Sprach-Notizen (Whisper AI)</h3>
+              <p class="feature__desc" data-i18n="feat.whisper.d">Notiz einsprechen statt tippen &mdash; Open-Source Whisper transkribiert automatisch. Ideal mit Arbeitshandschuhen auf der Baustelle.</p>
+            </div>
+            <span class="feature__badge" data-i18n="badge.planned">geplant</span>
+          </div>
+
+          <div class="feature">
+            <div class="feature__icon">👷</div>
+            <div class="feature__body">
+              <h3 class="feature__title" data-i18n="feat.team.t">Team-Verwaltung</h3>
+              <p class="feature__desc" data-i18n="feat.team.d">Auftr&auml;ge Teams zuweisen, Termine planen, Status verfolgen.</p>
+            </div>
+            <span class="feature__badge" data-i18n="badge.planned">geplant</span>
+          </div>
+        </div>
+
+        <h2 class="roadmap__heading" data-i18n="roadmap.stack">Technologie-Stack</h2>
+        <div class="stack">
+          <span class="stack__chip">PWA &middot; Vanilla JS</span>
+          <span class="stack__chip">Bootstrap 5</span>
+          <span class="stack__chip">Node.js &middot; Express 5</span>
+          <span class="stack__chip">sharp (WebP)</span>
+          <span class="stack__chip">Canvas (Foto-Stempel)</span>
+          <span class="stack__chip">pm2</span>
+          <span class="stack__chip">nginx</span>
+          <span class="stack__chip">Cloudflare (SSL/CDN)</span>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Bottom Sheet (slide-up beim Card-Klick) -->
+  <div class="sheet-overlay"></div>
+  <aside class="sheet" aria-hidden="true">
+    <div class="sheet__top">
+      <div class="sheet__header">
+        <h2 class="sheet__title"></h2>
+        <button class="sheet__close" type="button" aria-label="Schlie&szlig;en">&times;</button>
+      </div>
+      <p class="sheet__kunde"></p>
+      <p class="sheet__addr"></p>
+    </div>
+
+    <form class="sheet__form">
+      <div class="mb-3">
+        <label class="form-label" data-i18n="form.vorher">Vorher-Fotos</label>
+        <div class="dropzone" onclick="document.getElementById('foto-vorher').click()">
+          <svg class="dropzone__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v9m-5 0H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2M8 9l4-5 4 5m1 8h.01"/></svg>
+          <p class="dropzone__hint" data-i18n="form.dz_hint">Tippen zum Aufnehmen oder Hochladen</p>
+          <span class="dropzone__btn">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+            <span data-i18n="form.browse">Datei w&auml;hlen</span>
+          </span>
+        </div>
+        <input id="foto-vorher" type="file" accept="image/*" capture="environment" multiple class="d-none">
+        <div class="dz-previews"></div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" data-i18n="form.nachher">Nachher-Fotos</label>
+        <div class="dropzone" onclick="document.getElementById('foto-nachher').click()">
+          <svg class="dropzone__icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v9m-5 0H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2M8 9l4-5 4 5m1 8h.01"/></svg>
+          <p class="dropzone__hint" data-i18n="form.dz_hint">Tippen zum Aufnehmen oder Hochladen</p>
+          <span class="dropzone__btn">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+            <span data-i18n="form.browse">Datei w&auml;hlen</span>
+          </span>
+        </div>
+        <input id="foto-nachher" type="file" accept="image/*" capture="environment" multiple class="d-none">
+        <div class="dz-previews"></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" data-i18n="form.notiz">Notiz</label>
+        <textarea class="form-control" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" data-i18n="form.sig">Unterschrift</label>
+        <div class="sig">
+          <canvas class="sig__pad"></canvas>
+          <button type="button" class="sig__clear" data-i18n="form.sig_clear">L&ouml;schen</button>
+        </div>
+      </div>
+      <button type="button" class="sheet__share" data-i18n="form.share">In Fotos sichern</button>
+      <button type="submit" class="btn-grad btn-grad--block" data-i18n="form.save">Speichern</button>
+    </form>
+  </aside>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/stamp.js"></script>
+  <script src="js/signature.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/folders.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

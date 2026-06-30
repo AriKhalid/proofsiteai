@@ -1,0 +1,107 @@
+/* sidebar.css — mobile-first (Topbar -> Seitenleiste) */
+
+/* Mobile: zweizeilige Topbar (Zeile 1: Brand + Sprache, Zeile 2: Nav) */
+.sidebar {
+  background: var(--sidebar);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.sidebar__brand {
+  order: 1;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  margin-right: auto;   /* Sprache nach rechts schieben */
+}
+
+.lang { order: 2; }
+
+.sidebar__nav {
+  order: 3;
+  flex-basis: 100%;      /* eigene Zeile, volle Breite */
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.nav-item {
+  all: unset;
+  cursor: pointer;
+  flex: 1;               /* gleichmäßig verteilen */
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: var(--radius);
+  color: var(--sidebar-text);
+  font-size: .95rem;
+}
+
+.nav-item:hover { background: var(--sidebar-active); }
+
+.nav-item.is-active {
+  background: var(--sidebar-active);
+  color: #fff;
+}
+
+/* Sprachumschalter — Segmented Toggle */
+.lang {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sidebar-active);
+}
+
+.lang-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--sidebar-text);
+  transition: background .15s ease, color .15s ease;
+}
+
+.lang-btn:hover { color: #fff; }
+
+.lang-btn.is-active {
+  background: #fff;
+  color: var(--sidebar);
+}
+
+/* Desktop: echte Seitenleiste links */
+@media (min-width: 768px) {
+  .sidebar {
+    flex-direction: column;
+    align-items: stretch;
+    width: 240px;
+    height: 100vh;
+    gap: 24px;
+    padding: 20px 12px;
+  }
+
+  /* Reihenfolge/Flex fürs Spalten-Layout zurücksetzen */
+  .sidebar__brand, .lang, .sidebar__nav { order: 0; }
+
+  .sidebar__brand {
+    margin-right: 0;
+    padding: 0 8px;
+  }
+
+  .sidebar__nav {
+    flex-basis: auto;
+    flex-direction: column;
+  }
+
+  .nav-item {
+    flex: initial;
+    text-align: left;
+    padding: 10px 12px;
+  }
+}

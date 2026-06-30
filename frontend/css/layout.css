@@ -1,0 +1,23 @@
+/* layout.css — App-Layout (mobile-first) */
+
+/* Mobile: gestapelt (Sidebar oben, Content darunter) */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Views: nur die aktive ist sichtbar (SPA) */
+.view { display: none; }
+.view.is-active { display: block; }
+
+/* Desktop: Sidebar links, Content rechts */
+@media (min-width: 768px) {
+  .app { flex-direction: row; }
+  .main { padding: 32px; }
+}

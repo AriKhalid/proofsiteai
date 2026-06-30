@@ -1,0 +1,10 @@
+node_modules/
+backend/projects/
+backend/uploads/
+backend/data/
+*.webp
+doku.json
+doku.pdf
+.env
+.env.*
+.DS_Store

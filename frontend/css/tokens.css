@@ -1,0 +1,34 @@
+/* tokens.css — Typografie + Farben (Design-Tokens) */
+
+:root {
+  /* Farben */
+  --bg:            #f6f7f9;
+  --surface:       #ffffff;
+  --sidebar:       #0f172a;
+  --sidebar-text:  #cbd5e1;
+  --sidebar-active:#1e293b;
+  --text:          #111827;
+  --muted:         #6b7280;
+  --accent:        #2563eb;
+  --border:        #e5e7eb;
+
+  /* Form */
+  --radius: 10px;
+
+  /* Typografie */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 .5rem; }
+
+.muted { color: var(--muted); }

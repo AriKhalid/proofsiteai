@@ -1,0 +1,54 @@
+/* auftraege.css — Auftrags-Liste der Projekte-Seite */
+
+.day-title {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+/* Eine Zeile: links Zeit, rechts Card */
+.auftrag {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.auftrag__time {
+  flex: 0 0 64px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.auftrag__time .uhr {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auftrag__time .tag { font-size: .8rem; }
+
+/* Card */
+.card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: box-shadow .15s ease, transform .05s ease;
+}
+
+.card:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.card:active { transform: scale(.99); }
+
+.card__name { font-weight: 600; margin: 0 0 4px; }
+
+.card__addr {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0;
+}
+
+.card__kunde { margin: 8px 0 0; font-size: .9rem; }
+.card__kunde span { color: var(--muted); }
